@@ -1,5 +1,4 @@
-// CAMADA DE APRESENTAÇÃO (INTERFACE)
-// Responsável por: Mostrar produtos na tela, interações do usuário
+
 class LojaController {
     constructor() {
         this.livroService = new LivroService();
@@ -50,7 +49,6 @@ class LojaController {
             </div>
         `).join('');
         
-        // Adicionar eventos aos botões
         document.querySelectorAll('.add-to-cart').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const id = parseInt(btn.dataset.id);
@@ -92,7 +90,6 @@ class LojaController {
             <div style="font-size:1.4rem;"><strong>Total: R$ ${totalInfo.total.toFixed(2)}</strong></div>
         `;
         
-        // Adicionar eventos de remover
         document.querySelectorAll('.remove-item').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const index = parseInt(btn.dataset.index);
@@ -127,7 +124,6 @@ class LojaController {
         this.filtroAtual = categoria;
         this.renderizarLivros();
         
-        // Atualizar botões ativos
         document.querySelectorAll('.filtro-btn').forEach(btn => {
             if (btn.dataset.categoria === categoria) {
                 btn.classList.add('active');

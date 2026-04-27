@@ -1,4 +1,4 @@
-// CAMADA DE MODELO/DADOS
+
 class Livro {
     constructor(id, title, author, price, image, category, description, publishYear) {
         this.id = id;

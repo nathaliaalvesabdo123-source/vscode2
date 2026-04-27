@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bookish Pink - Cadastrar Livro</title>
+    <title>Entre Linhas- Cadastrar Livro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -334,7 +334,6 @@
             mostrarLivrosRecentes();
         }
         
-        // Função para verificar se a imagem existe
         function verificarImagem(url, callback) {
             const img = new Image();
             img.onload = () => callback(true);
@@ -342,7 +341,6 @@
             img.src = url;
         }
         
-        // Mostrar prévia da imagem
         function mostrarPreviaImagem(url) {
             const previewDiv = document.getElementById('previewImagem');
             const previewImg = document.getElementById('previewImg');
@@ -447,7 +445,6 @@
             }, 5000);
         }
         
-        // Prévia da imagem ao digitar
         document.getElementById('image').addEventListener('input', (e) => {
             mostrarPreviaImagem(e.target.value.trim());
         });

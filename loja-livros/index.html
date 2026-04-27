@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bookish Pink - Livraria Rosa</title>
+    <title>Entre Linhas - Livraria Rosa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -22,7 +22,6 @@
             min-height: 100vh;
         }
 
-        /* Header */
         .header {
             background: linear-gradient(90deg, #ffdee9 0%, #ffd0df 100%);
             padding: 1rem 2rem;
@@ -59,7 +58,6 @@
             outline: none;
         }
 
-        /* Carrinho fixo no topo direito */
         .cart-fixed {
             position: fixed;
             top: 20px;
@@ -174,7 +172,6 @@
             font-size: 0.75rem;
         }
 
-        /* Navegação */
         .nav-bar {
             display: flex;
             justify-content: center;
@@ -200,7 +197,6 @@
             color: white;
         }
 
-        /* Botão remover cadastrados */
         .btn-remove-cadastrados {
             background: #ffb0c3;
             border: none;
@@ -246,7 +242,6 @@
             border-color: #ff99b6;
         }
 
-        /* Container principal */
         .main-container {
             max-width: 1300px;
             margin: 20px auto;
@@ -259,7 +254,6 @@
             gap: 20px;
         }
 
-        /* Cards uniformes */
         .book-card {
             background: #ffeef4;
             border-radius: 25px;
@@ -412,7 +406,7 @@
     <header class="header">
         <h1>
             <i class="fas fa-book-open"></i>
-            Bookish Pink
+            Entre Linhas
             <i class="fas fa-heart"></i>
         </h1>
         <div class="search-container">
@@ -438,7 +432,6 @@
         <button class="filtro-btn" data-categoria="Distopia">🌍 Distopia</button>
     </div>
 
-    <!-- Carrinho fixo no topo direito -->
     <div class="cart-fixed">
         <h2>
             <i class="fas fa-shopping-cart"></i> Meu carrinho
@@ -455,10 +448,9 @@
     </div>
 
     <script>
-        // Chave para salvar livros cadastrados
+
         const STORAGE_KEY_LIVROS = 'livros_cadastrados_usuario';
         
-        // 15 LIVROS PADRÃO
         const LIVROS_PADRAO = [
             { id: 1, title: "Amor & Gelato", author: "Jenna Evans Welch", price: 42.90, image: "img/livro1.jpg", category: "Romance", isDefault: true },
             { id: 2, title: "É Assim Que Acaba", author: "Colleen Hoover", price: 39.90, image: "img/livro2.jpg", category: "Romance", isDefault: true },
@@ -477,18 +469,15 @@
             { id: 15, title: "A Seleção", author: "Kiera Cass", price: 36.90, image: "img/livro15.jpg", category: "Distopia", isDefault: true }
         ];
 
-        // Carregar todos os livros (padrão + cadastrados)
         function carregarTodosLivros() {
             const cadastrados = localStorage.getItem(STORAGE_KEY_LIVROS);
             const livrosCadastrados = cadastrados ? JSON.parse(cadastrados) : [];
             return [...LIVROS_PADRAO, ...livrosCadastrados];
         }
 
-        // Remover todos os livros cadastrados
         function removerTodosLivrosCadastrados() {
             if (confirm('⚠️ Tem certeza que deseja REMOVER TODOS os livros que você cadastrou?\n\nOs 15 livros originais continuarão na loja.')) {
                 localStorage.removeItem(STORAGE_KEY_LIVROS);
-                // Disparar evento para atualizar a loja
                 window.dispatchEvent(new CustomEvent('livrosAtualizados'));
                 renderizarLivros();
                 mostrarNotificacao('🗑️ Todos os livros cadastrados foram removidos!', 'info');
@@ -497,19 +486,17 @@
 
         let carrinho = [];
 
-        // Renderizar livros na tela
         function renderizarLivros(filtroCategoria = 'todos', termoBusca = '') {
             const bookGrid = document.getElementById('bookGrid');
             if (!bookGrid) return;
 
-            let todosLivros = carregarTodosLivros();
+            let todosLivros = carregarTodosLivros()
 
-            // Aplicar filtro de categoria
             if (filtroCategoria !== 'todos') {
                 todosLivros = todosLivros.filter(l => l.category === filtroCategoria);
             }
 
-            // Aplicar busca
+            
             if (termoBusca) {
                 const busca = termoBusca.toLowerCase();
                 todosLivros = todosLivros.filter(l => 
@@ -547,7 +534,6 @@
             });
         }
 
-        // Adicionar ao carrinho
         function adicionarAoCarrinho(bookId) {
             const todosLivros = carregarTodosLivros();
             const livro = todosLivros.find(l => l.id === bookId);
@@ -559,7 +545,6 @@
             }
         }
 
-        // Remover do carrinho
         function removerDoCarrinho(index) {
             const livro = carrinho[index];
             carrinho.splice(index, 1);

@@ -1,4 +1,4 @@
-// CAMADA DE SERVIÇO DO CARRINHO
+
 class CarrinhoService {
     constructor(livroService) {
         this.livroService = livroService;

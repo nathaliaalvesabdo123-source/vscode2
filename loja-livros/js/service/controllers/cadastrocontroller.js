@@ -27,7 +27,7 @@ class CadastroController {
         }
         
         if (progressoBar) {
-            // Meta é 20 livros (15 iniciais + 5 para completar)
+        
             const porcentagem = Math.min(100, (total / 20) * 100);
             progressoBar.style.width = `${porcentagem}%`;
         }
