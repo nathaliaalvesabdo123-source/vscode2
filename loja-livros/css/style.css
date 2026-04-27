@@ -1,0 +1,335 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fff9fc 0%, #ffeef4 100%);
+    color: #4a2c3b;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #ffdee9 0%, #ffd0df 100%);
+    padding: 1.8rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid #fbb1c2;
+    box-shadow: 0 4px 20px rgba(250, 150, 180, 0.25);
+}
+
+.header h1 {
+    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: #a13e5c;
+    text-shadow: 2px 2px 0 #ffe2ed;
+}
+
+.header h1 i {
+    color: #e86a8d;
+    margin: 0 10px;
+}
+
+/* Navegação */
+.nav-bar {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.nav-bar a {
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    color: #a13e5c;
+    transition: all 0.3s;
+    background: #ffeef4;
+}
+
+.nav-bar a i {
+    margin-right: 8px;
+}
+
+.nav-bar a:hover, .nav-bar a.active {
+    background: #ff99b6;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.filtro-btn {
+    padding: 8px 20px;
+    border: 2px solid #ffb7ca;
+    background: white;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #b84c6c;
+    transition: all 0.3s;
+}
+
+.filtro-btn:hover, .filtro-btn.active {
+    background: #ff99b6;
+    color: white;
+    border-color: #ff99b6;
+    transform: scale(1.05);
+}
+
+/* Barra de pesquisa */
+.search-container {
+    margin-top: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+#searchBar {
+    width: 320px;
+    padding: 12px 20px;
+    border: 2px solid #f8a5b9;
+    border-radius: 50px;
+    font-size: 1rem;
+    background: white;
+    outline: none;
+    color: #691e38;
+    font-weight: 500;
+    box-shadow: 0 3px 8px #fcd1dd;
+}
+
+#searchBar:focus {
+    border-color: #e36b8d;
+    box-shadow: 0 0 0 4px rgba(240, 130, 160, 0.2);
+}
+
+/* Carrinho */
+.cart-side {
+    position: fixed;
+    top: 30px;
+    right: 20px;
+    width: 320px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 2px solid #ffc1d0;
+    border-radius: 30px;
+    padding: 1.5rem;
+    box-shadow: 0 15px 35px rgba(247, 185, 206, 0.4);
+    z-index: 100;
+}
+
+.cart-side h2 {
+    font-size: 1.5rem;
+    color: #b84c6c;
+    border-bottom: 2px dashed #feb1c6;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+}
+
+.cart-items {
+    max-height: 350px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.cart-item {
+    background: #fff3f7;
+    border-radius: 20px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #ffb7ca;
+}
+
+.cart-item-title {
+    font-weight: 600;
+    color: #9d3f5b;
+    font-size: 0.9rem;
+}
+
+.remove-item {
+    background: #ffb0c3;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.remove-item:hover {
+    background: #e85f83;
+    transform: scale(1.1);
+}
+
+.cart-total {
+    text-align: right;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #a13e5c;
+    border-top: 2px solid #ffb7ca;
+    padding-top: 12px;
+}
+
+.clear-cart {
+    background: #f69bb3;
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+
+.clear-cart:hover {
+    background: #dc6887;
+    transform: scale(1.02);
+}
+
+/* Grid de livros */
+.main-content {
+    margin: 20px 30px 40px 330px;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+}
+
+.book-card {
+    background: #ffeef4;
+    border-radius: 30px;
+    padding: 20px 15px;
+    text-align: center;
+    transition: all 0.3s;
+    border: 2px solid #ffb7ca;
+    cursor: pointer;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px #f8a5bb;
+}
+
+.img-container {
+    width: 130px;
+    height: 170px;
+    background: #fdcfdd;
+    border-radius: 20px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #851e42;
+}
+
+.book-author {
+    font-size: 0.85rem;
+    color: #bd6f89;
+    margin: 5px 0;
+}
+
+.book-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #b73e64;
+    margin: 10px 0;
+}
+
+.add-to-cart {
+    background: #ff99b6;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: 0.2s;
+}
+
+.add-to-cart:hover {
+    background: #f5719a;
+    transform: scale(1.05);
+}
+
+/* Notificações */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #a13e5c;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsivo */
+@media (max-width: 1200px) {
+    .main-content {
+        margin-left: 30px;
+        margin-right: 30px;
+    }
+    .book-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .cart-side {
+        position: static;
+        width: 100%;
+        margin: 20px;
+    }
+    .main-content {
+        margin: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,157 @@
+.cadastro-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cadastro-card {
+    background: white;
+    border-radius: 40px;
+    padding: 35px;
+    box-shadow: 0 15px 35px rgba(247, 185, 206, 0.3);
+    border: 2px solid #ffb7ca;
+}
+
+.cadastro-card h2 {
+    color: #a13e5c;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #b84c6c;
+}
+
+.form-group label i {
+    margin-right: 8px;
+    color: #e86a8d;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ffc1d0;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #e86a8d;
+    box-shadow: 0 0 0 3px rgba(232, 106, 141, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: #ff99b6;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #f5719a;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #ffeef4;
+    color: #b84c6c;
+    border: 2px solid #ffb7ca;
+}
+
+.btn-secondary:hover {
+    background: #ffdee9;
+}
+
+.mensagem-feedback {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 25px;
+    text-align: center;
+    animation: fadeIn 0.5s;
+}
+
+.mensagem-feedback.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.mensagem-feedback.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.livros-recentes {
+    margin-top: 40px;
+    background: white;
+    border-radius: 40px;
+    padding: 25px;
+    border: 2px solid #ffb7ca;
+}
+
+.livros-recentes h3 {
+    color: #a13e5c;
+    margin-bottom: 20px;
+}
+
+.lista-recentes {
+    display: grid;
+    gap: 10px;
+}
+
+.livro-recente-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #ffeef4;
+    border-radius: 20px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

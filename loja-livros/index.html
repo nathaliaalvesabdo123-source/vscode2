@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookish Pink - Livraria Rosa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff9fc 0%, #ffeef4 100%);
+            color: #4a2c3b;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(90deg, #ffdee9 0%, #ffd0df 100%);
+            padding: 1rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid #fbb1c2;
+        }
+
+        .header h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #a13e5c;
+        }
+
+        .header h1 i {
+            color: #e86a8d;
+            margin: 0 10px;
+        }
+
+        .search-container {
+            margin-top: 0.8rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #searchBar {
+            width: 280px;
+            padding: 8px 20px;
+            border: 2px solid #f8a5b9;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            background: white;
+            outline: none;
+        }
+
+        /* Carrinho fixo no topo direito */
+        .cart-fixed {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 280px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffc1d0;
+            border-radius: 20px;
+            padding: 12px 15px;
+            box-shadow: 0 10px 25px rgba(247, 185, 206, 0.3);
+            z-index: 1000;
+        }
+
+        .cart-fixed h2 {
+            font-size: 1.1rem;
+            color: #b84c6c;
+            border-bottom: 2px dashed #feb1c6;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .cart-items {
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .cart-item {
+            background: #fff3f7;
+            border-radius: 12px;
+            padding: 6px 10px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ffb7ca;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            color: #9d3f5b;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-item-price {
+            font-size: 0.65rem;
+            color: #b73e64;
+        }
+
+        .remove-item {
+            background: #ffb0c3;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.65rem;
+            transition: 0.2s;
+        }
+
+        .remove-item:hover {
+            background: #e85f83;
+            color: white;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #a13e5c;
+            border-top: 1px solid #ffb7ca;
+            padding-top: 8px;
+            margin-top: 5px;
+        }
+
+        .cart-total div {
+            margin: 2px 0;
+        }
+
+        .clear-cart {
+            background: #f69bb3;
+            border: none;
+            color: white;
+            padding: 6px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            transition: 0.2s;
+        }
+
+        .clear-cart:hover {
+            background: #dc6887;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 15px;
+            color: #c95f7c;
+            font-size: 0.75rem;
+        }
+
+        /* Navegação */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-bar a {
+            text-decoration: none;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #a13e5c;
+            background: #ffeef4;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .nav-bar a:hover, .nav-bar a.active {
+            background: #ff99b6;
+            color: white;
+        }
+
+        /* Botão remover cadastrados */
+        .btn-remove-cadastrados {
+            background: #ffb0c3;
+            border: none;
+            color: #b84c6c;
+            padding: 6px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-remove-cadastrados:hover {
+            background: #e85f83;
+            color: white;
+        }
+
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px auto;
+            flex-wrap: wrap;
+            padding: 0 15px;
+        }
+
+        .filtro-btn {
+            padding: 5px 15px;
+            border: 2px solid #ffb7ca;
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #b84c6c;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .filtro-btn:hover, .filtro-btn.active {
+            background: #ff99b6;
+            color: white;
+            border-color: #ff99b6;
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        /* Cards uniformes */
+        .book-card {
+            background: #ffeef4;
+            border-radius: 25px;
+            padding: 15px 12px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid #ffb7ca;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 320px;
+            height: 320px;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #f8a5bb;
+        }
+
+        .img-container {
+            width: 120px;
+            height: 160px;
+            background: #fdcfdd;
+            border-radius: 20px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #851e42;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            white-space: normal;
+            min-height: 40px;
+        }
+
+        .book-author {
+            font-size: 0.7rem;
+            color: #bd6f89;
+            margin: 4px 0;
+        }
+
+        .book-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #b73e64;
+            margin: 8px 0;
+        }
+
+        .add-to-cart {
+            background: #ff99b6;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75rem;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: auto;
+        }
+
+        .add-to-cart:hover {
+            background: #f5719a;
+        }
+
+        .badge-cadastrado {
+            background: #e86a8d;
+            color: white;
+            font-size: 0.55rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 320px;
+            background: #a13e5c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .no-results {
+            grid-column: span 5;
+            text-align: center;
+            padding: 40px;
+            color: #c95f7c;
+        }
+
+        @media (max-width: 1100px) {
+            .book-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .cart-fixed {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            .notification {
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>
+            <i class="fas fa-book-open"></i>
+            Bookish Pink
+            <i class="fas fa-heart"></i>
+        </h1>
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchBar" placeholder="Buscar livro por nome ou autor...">
+        </div>
+        <button id="removerCadastradosBtn" class="btn-remove-cadastrados">
+            <i class="fas fa-trash-alt"></i> Remover meus livros cadastrados
+        </button>
+    </header>
+
+    <nav class="nav-bar">
+        <a href="index.html" class="active"><i class="fas fa-store"></i> Loja</a>
+        <a href="cadastro.html"><i class="fas fa-plus-circle"></i> Cadastrar Livro</a>
+    </nav>
+
+    <div class="filtros">
+        <button class="filtro-btn active" data-categoria="todos">Todos</button>
+        <button class="filtro-btn" data-categoria="Romance">💕 Romance</button>
+        <button class="filtro-btn" data-categoria="Drama">🎭 Drama</button>
+        <button class="filtro-btn" data-categoria="Clássico">📖 Clássico</button>
+        <button class="filtro-btn" data-categoria="Ficção">✨ Ficção</button>
+        <button class="filtro-btn" data-categoria="Distopia">🌍 Distopia</button>
+    </div>
+
+    <!-- Carrinho fixo no topo direito -->
+    <div class="cart-fixed">
+        <h2>
+            <i class="fas fa-shopping-cart"></i> Meu carrinho
+        </h2>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total" id="cartTotal">Total: R$ 0,00</div>
+        <button class="clear-cart" id="clearCartBtn">
+            <i class="fas fa-trash"></i> Limpar Carrinho
+        </button>
+    </div>
+
+    <div class="main-container">
+        <div id="bookGrid" class="book-grid"></div>
+    </div>
+
+    <script>
+        // Chave para salvar livros cadastrados
+        const STORAGE_KEY_LIVROS = 'livros_cadastrados_usuario';
+        
+        // 15 LIVROS PADRÃO
+        const LIVROS_PADRAO = [
+            { id: 1, title: "Amor & Gelato", author: "Jenna Evans Welch", price: 42.90, image: "img/livro1.jpg", category: "Romance", isDefault: true },
+            { id: 2, title: "É Assim Que Acaba", author: "Colleen Hoover", price: 39.90, image: "img/livro2.jpg", category: "Romance", isDefault: true },
+            { id: 3, title: "A Hipótese do Amor", author: "Ali Hazelwood", price: 49.90, image: "img/livro3.jpg", category: "Romance", isDefault: true },
+            { id: 4, title: "Vermelho, Branco e Sangue Azul", author: "Casey McQuiston", price: 54.90, image: "img/livro4.jpg", category: "Romance", isDefault: true },
+            { id: 5, title: "Os Sete Maridos de Evelyn Hugo", author: "Taylor Jenkins Reid", price: 47.90, image: "img/livro5.jpg", category: "Drama", isDefault: true },
+            { id: 6, title: "Todas as Suas Imperfeições", author: "Colleen Hoover", price: 44.90, image: "img/livro6.jpg", category: "Romance", isDefault: true },
+            { id: 7, title: "O Lado Feio do Amor", author: "Colleen Hoover", price: 41.90, image: "img/livro7.jpg", category: "Romance", isDefault: true },
+            { id: 8, title: "A Biblioteca da Meia-Noite", author: "Matt Haig", price: 52.90, image: "img/livro8.jpg", category: "Ficção", isDefault: true },
+            { id: 9, title: "O Amor Não É Óbvio", author: "Elayne Baeta", price: 38.90, image: "img/livro9.jpg", category: "Romance", isDefault: true },
+            { id: 10, title: "Pessoas Normais", author: "Sally Rooney", price: 46.90, image: "img/livro10.jpg", category: "Drama", isDefault: true },
+            { id: 11, title: "Um Terno pra Dois", author: "Tiago Valente", price: 35.90, image: "img/livro11.jpg", category: "Romance", isDefault: true },
+            { id: 12, title: "A Cinco Passos de Você", author: "Rachael Lippincott", price: 37.90, image: "img/livro12.jpg", category: "Romance", isDefault: true },
+            { id: 13, title: "Para Todos os Garotos que Já Amei", author: "Jenny Han", price: 43.90, image: "img/livro13.jpg", category: "Romance", isDefault: true },
+            { id: 14, title: "O Ódio que Você Semeia", author: "Angie Thomas", price: 48.90, image: "img/livro14.jpg", category: "Drama", isDefault: true },
+            { id: 15, title: "A Seleção", author: "Kiera Cass", price: 36.90, image: "img/livro15.jpg", category: "Distopia", isDefault: true }
+        ];
+
+        // Carregar todos os livros (padrão + cadastrados)
+        function carregarTodosLivros() {
+            const cadastrados = localStorage.getItem(STORAGE_KEY_LIVROS);
+            const livrosCadastrados = cadastrados ? JSON.parse(cadastrados) : [];
+            return [...LIVROS_PADRAO, ...livrosCadastrados];
+        }
+
+        // Remover todos os livros cadastrados
+        function removerTodosLivrosCadastrados() {
+            if (confirm('⚠️ Tem certeza que deseja REMOVER TODOS os livros que você cadastrou?\n\nOs 15 livros originais continuarão na loja.')) {
+                localStorage.removeItem(STORAGE_KEY_LIVROS);
+                // Disparar evento para atualizar a loja
+                window.dispatchEvent(new CustomEvent('livrosAtualizados'));
+                renderizarLivros();
+                mostrarNotificacao('🗑️ Todos os livros cadastrados foram removidos!', 'info');
+            }
+        }
+
+        let carrinho = [];
+
+        // Renderizar livros na tela
+        function renderizarLivros(filtroCategoria = 'todos', termoBusca = '') {
+            const bookGrid = document.getElementById('bookGrid');
+            if (!bookGrid) return;
+
+            let todosLivros = carregarTodosLivros();
+
+            // Aplicar filtro de categoria
+            if (filtroCategoria !== 'todos') {
+                todosLivros = todosLivros.filter(l => l.category === filtroCategoria);
+            }
+
+            // Aplicar busca
+            if (termoBusca) {
+                const busca = termoBusca.toLowerCase();
+                todosLivros = todosLivros.filter(l => 
+                    l.title.toLowerCase().includes(busca) || 
+                    l.author.toLowerCase().includes(busca)
+                );
+            }
+
+            if (todosLivros.length === 0) {
+                bookGrid.innerHTML = '<div class="no-results">Nenhum livro encontrado 💔</div>';
+                return;
+            }
+
+            bookGrid.innerHTML = todosLivros.map(livro => `
+                <div class="book-card">
+                    <div class="img-container">
+                        <img src="${livro.image}" alt="${livro.title}" 
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/120x160/fdcfdd/851e42?text=📚'">
+                    </div>
+                    <div class="book-title">${livro.title}</div>
+                    <div class="book-author">${livro.author}</div>
+                    <div class="book-price">R$ ${livro.price.toFixed(2)}</div>
+                    <button class="add-to-cart" data-id="${livro.id}">
+                        <i class="fas fa-cart-plus"></i> Adicionar
+                    </button>
+                    ${!livro.isDefault ? '<div class="badge-cadastrado"><i class="fas fa-plus-circle"></i> Cadastrado</div>' : ''}
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(btn.dataset.id);
+                    adicionarAoCarrinho(id);
+                });
+            });
+        }
+
+        // Adicionar ao carrinho
+        function adicionarAoCarrinho(bookId) {
+            const todosLivros = carregarTodosLivros();
+            const livro = todosLivros.find(l => l.id === bookId);
+            if (livro) {
+                carrinho.push(livro);
+                salvarCarrinho();
+                renderizarCarrinho();
+                mostrarNotificacao(`📚 "${livro.title}" adicionado ao carrinho!`, 'success');
+            }
+        }
+
+        // Remover do carrinho
+        function removerDoCarrinho(index) {
+            const livro = carrinho[index];
+            carrinho.splice(index, 1);
+            salvarCarrinho();
+            renderizarCarrinho();
+            mostrarNotificacao(`🗑️ "${livro.title}" removido do carrinho`, 'info');
+        }
+
+        function limparCarrinho() {
+            if (carrinho.length > 0 && confirm('Limpar todo o carrinho?')) {
+                carrinho = [];
+                salvarCarrinho();
+                renderizarCarrinho();
+                mostrarNotificacao('🧹 Carrinho limpo!', 'info');
+            }
+        }
+
+        function calcularTotal() {
+            const subtotal = carrinho.reduce((sum, item) => sum + item.price, 0);
+            let desconto = 0;
+            if (subtotal >= 200) desconto = subtotal * 0.15;
+            else if (subtotal >= 100) desconto = subtotal * 0.10;
+            else if (subtotal >= 50) desconto = subtotal * 0.05;
+            
+            let frete = subtotal >= 150 ? 0 : 15.90;
+            const total = subtotal - desconto + frete;
+            
+            return { subtotal, desconto, frete, total };
+        }
+
+        function renderizarCarrinho() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (!cartItems) return;
+
+            if (carrinho.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Carrinho vazio 💕</div>';
+                cartTotal.innerHTML = 'Total: R$ 0,00';
+                return;
+            }
+
+            cartItems.innerHTML = carrinho.map((item, index) => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-price">R$ ${item.price.toFixed(2)}</div>
+                    </div>
+                    <button class="remove-item" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            const { subtotal, desconto, frete, total } = calcularTotal();
+            cartTotal.innerHTML = `
+                <div>Subtotal: R$ ${subtotal.toFixed(2)}</div>
+                <div>Desconto: -R$ ${desconto.toFixed(2)}</div>
+                <div>Frete: R$ ${frete.toFixed(2)}</div>
+                <div style="font-size:1rem;"><strong>Total: R$ ${total.toFixed(2)}</strong></div>
+            `;
+
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(btn.dataset.index);
+                    removerDoCarrinho(index);
+                });
+            });
+        }
+
+        function salvarCarrinho() {
+            localStorage.setItem('carrinho_simples', JSON.stringify(carrinho));
+        }
+
+        function carregarCarrinho() {
+            const saved = localStorage.getItem('carrinho_simples');
+            if (saved) {
+                carrinho = JSON.parse(saved);
+                renderizarCarrinho();
+            }
+        }
+
+        function mostrarNotificacao(msg, tipo) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.innerHTML = `<i class="fas ${tipo === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${msg}`;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 2500);
+        }
+
+        function adicionarEventos() {
+            const searchBar = document.getElementById('searchBar');
+            if (searchBar) {
+                searchBar.addEventListener('input', (e) => {
+                    const categoria = document.querySelector('.filtro-btn.active')?.dataset.categoria || 'todos';
+                    renderizarLivros(categoria, e.target.value);
+                });
+            }
+
+            const clearBtn = document.getElementById('clearCartBtn');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', limparCarrinho);
+            }
+
+            const removerBtn = document.getElementById('removerCadastradosBtn');
+            if (removerBtn) {
+                removerBtn.addEventListener('click', removerTodosLivrosCadastrados);
+            }
+
+            document.querySelectorAll('.filtro-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const busca = document.getElementById('searchBar')?.value || '';
+                    renderizarLivros(btn.dataset.categoria, busca);
+                });
+            });
+        }
+
+        window.addEventListener('livrosAtualizados', () => {
+            renderizarLivros();
+        });
+
+        function init() {
+            renderizarLivros();
+            carregarCarrinho();
+            adicionarEventos();
+        }
+
+        init();
+    </script>
+</body>
+</html>

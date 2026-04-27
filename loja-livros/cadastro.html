@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookish Pink - Cadastrar Livro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff9fc 0%, #ffeef4 100%);
+        }
+
+        .header {
+            background: linear-gradient(90deg, #ffdee9 0%, #ffd0df 100%);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid #fbb1c2;
+        }
+
+        .header h1 {
+            font-weight: 700;
+            font-size: 2rem;
+            color: #a13e5c;
+        }
+
+        .header h1 i {
+            color: #e86a8d;
+            margin: 0 8px;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 12px;
+            background: white;
+        }
+
+        .nav-bar a {
+            text-decoration: none;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #a13e5c;
+            background: #ffeef4;
+        }
+
+        .nav-bar a:hover, .nav-bar a.active {
+            background: #ff99b6;
+            color: white;
+        }
+
+        .cadastro-container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .cadastro-card {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            border: 2px solid #ffb7ca;
+        }
+
+        .cadastro-card h2 {
+            color: #a13e5c;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .info-box {
+            background: #ffeef4;
+            padding: 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #b84c6c;
+            font-size: 0.9rem;
+        }
+
+        .form-group label i {
+            margin-right: 5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #ffc1d0;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #e86a8d;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-primary, .btn-secondary {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: #ff99b6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #f5719a;
+        }
+
+        .btn-secondary {
+            background: #ffeef4;
+            color: #b84c6c;
+            border: 2px solid #ffb7ca;
+        }
+
+        .mensagem-feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .mensagem-feedback.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .mensagem-feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .mensagem-feedback.info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .livros-recentes {
+            margin-top: 30px;
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            border: 2px solid #ffb7ca;
+        }
+
+        .livros-recentes h3 {
+            color: #a13e5c;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .exemplo-img {
+            font-size: 0.7rem;
+            color: #c95f7c;
+            margin-top: 5px;
+        }
+
+        .preview-imagem {
+            margin-top: 10px;
+            padding: 10px;
+            background: #ffeef4;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .preview-imagem img {
+            width: 50px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #ffb7ca;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1><i class="fas fa-plus-circle"></i> Cadastrar Novo Livro</h1>
+        <div style="margin-top: 8px; font-size: 0.8rem; color: #b84c6c;">
+            <i class="fas fa-star"></i> Complete sua coleção!
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <a href="index.html"><i class="fas fa-store"></i> Loja</a>
+        <a href="cadastro.html" class="active"><i class="fas fa-plus-circle"></i> Cadastrar</a>
+    </nav>
+
+    <main class="cadastro-container">
+        <div class="cadastro-card">
+            <h2><i class="fas fa-book"></i> Adicionar Novo Livro</h2>
+            
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i> 
+                O livro aparecerá automaticamente na loja após o cadastro!
+            </div>
+            
+            <form id="formCadastro">
+                <div class="form-group">
+                    <label><i class="fas fa-heading"></i> Título do Livro *</label>
+                    <input type="text" id="title" required placeholder="Ex: Meu Novo Livro">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Autor(a) *</label>
+                    <input type="text" id="author" required placeholder="Ex: Meu Nome">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Preço (R$) *</label>
+                        <input type="number" id="price" step="0.01" required placeholder="49.90">
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Ano de Publicação</label>
+                        <input type="number" id="publishYear" placeholder="2024">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tags"></i> Categoria *</label>
+                    <select id="category" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="Romance">💕 Romance</option>
+                        <option value="Drama">🎭 Drama</option>
+                        <option value="Ficção">✨ Ficção</option>
+                        <option value="Clássico">📖 Clássico</option>
+                        <option value="Distopia">🌍 Distopia</option>
+                        <option value="Terror">👻 Terror</option>
+                        <option value="Aventura">⚔️ Aventura</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> Caminho da Imagem</label>
+                    <input type="text" id="image" placeholder="Ex: img/livro16.jpg ou img/minha_capa.jpg">
+                    <div class="exemplo-img">
+                        <i class="fas fa-lightbulb"></i> Dica: Coloque o arquivo na pasta "img" e escreva o caminho exato
+                    </div>
+                    <div id="previewImagem" class="preview-imagem" style="display: none;">
+                        <img id="previewImg" src="" alt="Prévia">
+                        <span id="previewStatus"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Descrição (opcional)</label>
+                    <textarea id="description" rows="3" placeholder="Descrição do livro..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="btnLimpar" class="btn-secondary">
+                        <i class="fas fa-eraser"></i> Limpar
+                    </button>
+                    <button type="submit" id="btnCadastrar" class="btn-primary">
+                        <i class="fas fa-save"></i> Cadastrar
+                    </button>
+                </div>
+            </form>
+
+            <div id="mensagemFeedback" class="mensagem-feedback"></div>
+        </div>
+
+        <div class="livros-recentes">
+            <h3><i class="fas fa-history"></i> Seus Livros Cadastrados</h3>
+            <div id="listaRecentes"></div>
+        </div>
+    </main>
+
+    <script>
+        const STORAGE_KEY_LIVROS = 'livros_cadastrados_usuario';
+        
+        function carregarLivrosCadastrados() {
+            const saved = localStorage.getItem(STORAGE_KEY_LIVROS);
+            return saved ? JSON.parse(saved) : [];
+        }
+        
+        function salvarLivrosCadastrados(livros) {
+            localStorage.setItem(STORAGE_KEY_LIVROS, JSON.stringify(livros));
+            window.dispatchEvent(new CustomEvent('livrosAtualizados'));
+            mostrarLivrosRecentes();
+        }
+        
+        // Função para verificar se a imagem existe
+        function verificarImagem(url, callback) {
+            const img = new Image();
+            img.onload = () => callback(true);
+            img.onerror = () => callback(false);
+            img.src = url;
+        }
+        
+        // Mostrar prévia da imagem
+        function mostrarPreviaImagem(url) {
+            const previewDiv = document.getElementById('previewImagem');
+            const previewImg = document.getElementById('previewImg');
+            const previewStatus = document.getElementById('previewStatus');
+            
+            if (!url || url.trim() === '') {
+                previewDiv.style.display = 'none';
+                return;
+            }
+            
+            previewDiv.style.display = 'flex';
+            previewImg.src = url;
+            previewStatus.innerHTML = '🔄 Verificando imagem...';
+            previewStatus.style.color = '#c95f7c';
+            
+            verificarImagem(url, (existe) => {
+                if (existe) {
+                    previewStatus.innerHTML = '✅ Imagem encontrada! Será exibida na loja.';
+                    previewStatus.style.color = '#155724';
+                } else {
+                    previewStatus.innerHTML = '⚠️ Imagem não encontrada! Será usado um placeholder. Verifique o caminho.';
+                    previewStatus.style.color = '#721c24';
+                }
+            });
+        }
+        
+        function cadastrarLivro(event) {
+            event.preventDefault();
+            
+            const imagemPath = document.getElementById('image').value.trim();
+            
+            const novoLivro = {
+                id: Date.now(),
+                title: document.getElementById('title').value.trim(),
+                author: document.getElementById('author').value.trim(),
+                price: parseFloat(document.getElementById('price').value),
+                publishYear: parseInt(document.getElementById('publishYear').value) || new Date().getFullYear(),
+                category: document.getElementById('category').value,
+                image: imagemPath || '',
+                description: document.getElementById('description').value.trim(),
+                isDefault: false
+            };
+            
+            if (!novoLivro.title || !novoLivro.author || !novoLivro.price || !novoLivro.category) {
+                mostrarMensagem('❌ Preencha todos os campos obrigatórios!', 'error');
+                return;
+            }
+            
+            const livros = carregarLivrosCadastrados();
+            livros.push(novoLivro);
+            salvarLivrosCadastrados(livros);
+            
+            let mensagemImagem = '';
+            if (imagemPath) {
+                mensagemImagem = ` Imagem: "${imagemPath}"`;
+                verificarImagem(imagemPath, (existe) => {
+                    if (!existe) {
+                        setTimeout(() => {
+                            mostrarMensagem(`⚠️ Atenção: A imagem "${imagemPath}" não foi encontrada. Verifique se o arquivo existe na pasta "img".`, 'info');
+                        }, 1000);
+                    }
+                });
+            } else {
+                mensagemImagem = ' (sem imagem definida, será usado placeholder)';
+            }
+            
+            mostrarMensagem(`✅ "${novoLivro.title}" cadastrado com sucesso!${mensagemImagem}`, 'success');
+            document.getElementById('formCadastro').reset();
+            document.getElementById('previewImagem').style.display = 'none';
+            mostrarLivrosRecentes();
+        }
+        
+        function mostrarLivrosRecentes() {
+            const livros = carregarLivrosCadastrados();
+            const container = document.getElementById('listaRecentes');
+            
+            if (livros.length === 0) {
+                container.innerHTML = '<p style="text-align:center; padding:15px;">Nenhum livro cadastrado ainda</p>';
+                return;
+            }
+            
+            const ultimos = livros.slice(-5).reverse();
+            container.innerHTML = ultimos.map(livro => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; background:#ffeef4; border-radius:15px; margin-bottom:8px;">
+                    <div style="flex:1">
+                        <strong>${livro.title}</strong><br>
+                        <small>${livro.author} - R$ ${livro.price.toFixed(2)}</small>
+                        <div style="font-size:0.65rem; color:#c95f7c;">Imagem: ${livro.image || 'nenhuma'}</div>
+                    </div>
+                    <small>${livro.category}</small>
+                </div>
+            `).join('');
+        }
+        
+        function mostrarMensagem(msg, tipo) {
+            const div = document.getElementById('mensagemFeedback');
+            div.className = `mensagem-feedback ${tipo}`;
+            div.innerHTML = msg;
+            setTimeout(() => {
+                div.className = 'mensagem-feedback';
+                div.innerHTML = '';
+            }, 5000);
+        }
+        
+        // Prévia da imagem ao digitar
+        document.getElementById('image').addEventListener('input', (e) => {
+            mostrarPreviaImagem(e.target.value.trim());
+        });
+        
+        document.getElementById('formCadastro').addEventListener('submit', cadastrarLivro);
+        document.getElementById('btnLimpar').addEventListener('click', () => {
+            document.getElementById('formCadastro').reset();
+            document.getElementById('previewImagem').style.display = 'none';
+        });
+        
+        mostrarLivrosRecentes();
+    </script>
+</body>
+</html>
